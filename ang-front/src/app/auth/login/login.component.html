@@ -1,0 +1,55 @@
+<div class="login-wrapper">
+  <div class="branding">
+    <h1>Learn. Grow. Dominate.</h1>
+    <p>Access premium courses and start building your future today.</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2>Welcome Back</h2>
+
+    <div *ngIf="form.errors?.['loginFailed']" class="form-error">
+      {{ form.errors?.['loginFailed'] }}
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        [class.invalid]="form.controls.email.invalid && form.controls.email.touched"
+        placeholder="Enter your email"
+      />
+      <span class="error" *ngIf="form.controls.email.touched && form.controls.email.errors?.['required']">
+        Email is required
+      </span>
+      <span class="error" *ngIf="form.controls.email.touched && form.controls.email.errors?.['email']">
+        Invalid email format
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input
+        type="password"
+        formControlName="password"
+        [class.invalid]="form.controls.password.invalid && form.controls.password.touched"
+        placeholder="Enter your password"
+      />
+      <span class="error" *ngIf="form.controls.password.touched && form.controls.password.errors?.['required']">
+        Password is required
+      </span>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid || isLoggingIn">
+      {{ isLoggingIn ? 'Logging In...' : 'Login' }}
+    </button>
+
+    <a routerLink="/v1/auth/forgot-password" class="forgot">
+      Forgot password?
+    </a>
+
+    <a routerLink="/v1/auth/register" class="register">
+      Create account
+    </a>
+  </form>
+</div>
